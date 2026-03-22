@@ -210,7 +210,11 @@ function onBot({ models: botModel }) {
     const loginData = {};
     loginData['appState'] = appState;
     login(loginData, async(loginError, loginApiData) => {
-        if (loginError) return logger(JSON.stringify(loginError), `ERROR`);
+        if (loginError) {
+            logger(JSON.stringify(loginError), `ERROR`);
+            logger('فشل تسجيل الدخول — إعادة المحاولة...', '[ AUTO RESTART ]');
+            return process.exit(1);
+        }
         loginApiData.setOptions(global.config.FCAOption)
         writeFileSync(appStateFile, JSON.stringify(loginApiData.getAppState(), null, '\x09'))
         global.client.api = loginApiData
@@ -354,12 +358,22 @@ function onBot({ models: botModel }) {
         const listener = require('./includes/listen')(listenerData);
 
         function listenerCallback(error, message) {
-            if (error) return logger(global.getText('mirai', 'handleListenError', JSON.stringify(error)), 'error');
+            if (error) {
+                logger(global.getText('mirai', 'handleListenError', JSON.stringify(error)), 'error');
+                logger('تم فقدان الاتصال — إعادة تشغيل البوت تلقائياً...', '[ AUTO RESTART ]');
+                return process.exit(1);
+            }
             if (['presence', 'typ', 'read_receipt'].some(data => data == message.type)) return;
             if (global.config.DeveloperMode == !![]) console.log(message);
             return listener(message);
         };
         global.handleListen = loginApiData.listenMqtt(listenerCallback);
+
+        setInterval(() => {
+            try {
+                loginApiData.getFriendsList(() => {});
+            } catch(e) {}
+        }, 5 * 60 * 1000);
         try {
             await checkBan(loginApiData);
         } catch (error) {
