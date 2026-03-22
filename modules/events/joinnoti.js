@@ -28,11 +28,11 @@ module.exports.run = async function ({ api, event, Users }) {
 
     if (botAdded) {
         await api.changeNickname(
-            `[الملاك • 👑🪽]`,
+            `𝐗-𝐌𝐎𝐍𝐒𝐓𝐄𝐑𝐒/𝐕𝐊`,
             threadID,
             botID
         );
-        await sendWithImage(api, threadID, `[𝐊𝐞̂́𝐭 𝐍𝐨̂́𝐢 𝐓𝐡𝐚̀𝐧𝐡 𝐂𝐨̂𝐧𝐠]\n👑 البوت: الملاك\n🪽 المطور: سونغ\nاكتب اوامر لعرض الأوامر المتاحة`);
+        await sendWithImage(api, threadID, `[𝐊𝐞̂́𝐭 𝐍𝐨̂́𝐢 𝐓𝐡𝐚̀𝐧𝐡 𝐂𝐨̂𝐧𝐠]\n👑 البوت: الجوهر\n🪽 المطور: سونغ\nاكتب اوامر لعرض الأوامر المتاحة`);
         return;
     }
 
@@ -64,7 +64,7 @@ module.exports.run = async function ({ api, event, Users }) {
 أهلاً وسهلاً بك في: ${threadInfo.threadName || "الكروب"}
 أنت العضو رقم: ${threadInfo.participantIDs.length}
 
-👑🪽 الملاك يرحب بك`;
+👑🪽 الجوهر يرحب بك`;
 
     await sendWithImage(api, threadID, welcomeBody);
 };

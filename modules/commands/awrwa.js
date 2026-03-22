@@ -4,7 +4,7 @@ const statePath = path.join(__dirname, "data/malakState.json");
 
 function getState() {
   try { return JSON.parse(fs.readFileSync(statePath, "utf-8")); }
-  catch { return { locks: {}, botAdmins: {}, awrwa: {} }; }
+  catch { return { locks: {}, botAdmins: {}, awrwa: {}, nicknameProtection: {} }; }
 }
 function saveState(s) {
   fs.writeFileSync(statePath, JSON.stringify(s, null, 2));
@@ -14,36 +14,43 @@ if (!global.awrwaIntervals) global.awrwaIntervals = {};
 
 module.exports.config = {
   name: "اوروا",
-  version: "1.0.0",
+  version: "2.0.0",
   hasPermssion: 1,
   credits: "سونغ",
-  description: "يغير اسم الكروب ويمنع تغييره",
+  description: "يغير اسم الكروب ويمنع تغييره | يفعل حماية الكنيات",
   commandCategory: "الملاك",
-  usages: "اوروا [اسم] | اوروا وقف",
+  usages: "اوروا [اسم] | اوروا تفعيل | اوروا وقف",
   cooldowns: 3
 };
 
 module.exports.run = async function ({ api, event, args }) {
   const { threadID } = event;
   const sub = args[0];
+  const state = getState();
+  if (!state.nicknameProtection) state.nicknameProtection = {};
+
+  if (sub === "تفعيل") {
+    state.nicknameProtection[threadID] = true;
+    saveState(state);
+    return api.sendMessage("🛡️ تم تفعيل حماية الكنيات\nأي شخص يغير كنية أحد سيتم التراجع عنها تلقائياً", threadID);
+  }
 
   if (sub === "وقف") {
     if (global.awrwaIntervals[threadID]) {
       clearInterval(global.awrwaIntervals[threadID]);
       delete global.awrwaIntervals[threadID];
     }
-    const state = getState();
     delete state.awrwa[threadID];
+    delete state.nicknameProtection[threadID];
     saveState(state);
-    return api.sendMessage("تم إيقاف حماية الاسم ✅", threadID);
+    return api.sendMessage("✅ تم إيقاف حماية الاسم وحماية الكنيات", threadID);
   }
 
   const newName = args.join(" ").trim();
-  if (!newName) return api.sendMessage("يرجى كتابة اسم الكروب الجديد!", threadID);
+  if (!newName) return api.sendMessage("يرجى كتابة اسم الكروب الجديد!\nأو استخدم: اوروا تفعيل — لحماية الكنيات", threadID);
 
   try {
     await api.setTitle(newName, threadID);
-    const state = getState();
     state.awrwa[threadID] = newName;
     saveState(state);
 
