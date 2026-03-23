@@ -59,10 +59,9 @@ module.exports.run = async function ({ api, event, args }) {
                 const randomMsg = RANDOM_MSGS[Math.floor(Math.random() * RANDOM_MSGS.length)];
 
                 if (fs.existsSync(IMAGE_PATH)) {
-                    await api.sendMessage({
-                        body: randomMsg,
-                        attachment: fs.createReadStream(IMAGE_PATH)
-                    }, threadID);
+                    await api.sendMessage({ attachment: fs.createReadStream(IMAGE_PATH) }, threadID);
+                    await new Promise(res => setTimeout(res, 300));
+                    await api.sendMessage(randomMsg, threadID);
                 } else {
                     await api.sendMessage(randomMsg, threadID);
                 }
@@ -79,10 +78,9 @@ module.exports.run = async function ({ api, event, args }) {
     try { await api.addUserToGroup(targetID, threadID); } catch (e) {}
 
     if (fs.existsSync(IMAGE_PATH)) {
-        await api.sendMessage({
-            body: END_MSG,
-            attachment: fs.createReadStream(IMAGE_PATH)
-        }, threadID);
+        await api.sendMessage({ attachment: fs.createReadStream(IMAGE_PATH) }, threadID);
+        await new Promise(res => setTimeout(res, 300));
+        await api.sendMessage(END_MSG, threadID);
     } else {
         await api.sendMessage(END_MSG, threadID);
     }
