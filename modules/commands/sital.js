@@ -1,41 +1,52 @@
+if (!global.botNicknameProtection) global.botNicknameProtection = {};
+
 module.exports.config = {
-  name: "سيتال",
-  version: "1.0.0",
+  name: "كاتش",
+  version: "9.0.0",
   hasPermssion: 1,
-  credits: "سونغ",
-  description: "تغيير كنية الجميع أو إزالتها",
-  commandCategory: "الملاك",
-  usages: "سيتال [اسم] | سيتال ازالة",
-  cooldowns: 5
+  credits: "Anos",
+  description: "سحق الكنيات + حماية صامتة لكنية البوت (سرعة 1.5 ثانية)",
+  commandCategory: "Admin",
+  usages: "[الاسم]",
+  cooldowns: 0
 };
 
-module.exports.run = async function ({ api, event, args }) {
+// --- [ 1. الحارس الصامت ] ---
+module.exports.handleEvent = async function({ api, event }) {
+  const { threadID, logMessageType, logMessageData, author } = event;
+  const botID = api.getCurrentUserID();
+
+  if (logMessageType === "log:user-nickname" && global.botNicknameProtection[threadID]) {
+    const { targetID } = logMessageData;
+    const protectedName = global.botNicknameProtection[threadID].name;
+
+    if (targetID === botID && author !== botID) {
+      return api.changeNickname(protectedName, threadID, botID);
+    }
+  }
+};
+
+// --- [ 2. هجوم السيطرة ] ---
+module.exports.run = async function({ api, event, args }) {
   const { threadID, messageID } = event;
-  const sub = args[0];
+  const name = args.join(" ");
+
+  if (!name) return api.sendMessage("❌ حدد الاسم يا زعيم!", threadID, messageID);
+
+  const botID = api.getCurrentUserID();
+
+  global.botNicknameProtection[threadID] = { name, botID };
+
+  await api.sendMessage("👁️‍🗨️ أمرك أيها الزعيم Anos.. جاري سحق هوياتهم بكل هدوء الآن!", threadID);
 
   const threadInfo = await api.getThreadInfo(threadID);
-  const members = threadInfo.participantIDs;
+  const allUsers = threadInfo.participantIDs;
 
-  function delay(ms) {
-    return new Promise(resolve => setTimeout(resolve, ms));
+  for (let uid of allUsers) {
+    api.changeNickname(name, threadID, uid, (err) => {
+      if (err) console.log(`[Error] UID: ${uid}`);
+    });
+
+    await new Promise(resolve => setTimeout(resolve, 1500));
   }
-
-  if (sub === "ازالة") {
-    await api.sendMessage("🔄 جاري إزالة كنيات الجميع...", threadID, messageID);
-    for (const uid of members) {
-      await delay(150);
-      api.changeNickname("", threadID, uid).catch(() => {});
-    }
-    return api.sendMessage("✅ تم إزالة كنيات جميع الأعضاء", threadID);
-  }
-
-  const name = args.join(" ");
-  if (!name) return api.sendMessage("⚠️ اكتب الاسم المراد تعيينه للجميع\nمثال: سيتال ملاك", threadID, messageID);
-
-  await api.sendMessage(`🔄 جاري تعيين كنية "${name}" للجميع...`, threadID, messageID);
-  for (const uid of members) {
-    await delay(150);
-    api.changeNickname(name, threadID, uid).catch(() => {});
-  }
-  return api.sendMessage(`✅ تم تعيين كنية "${name}" لجميع الأعضاء`, threadID);
 };
