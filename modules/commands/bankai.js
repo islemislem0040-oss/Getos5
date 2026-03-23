@@ -11,7 +11,7 @@ const RANDOM_MSGS = [
     "🌀 أنـت مـجـرد رقـم فـي قـائـمـة ضـحـايـا Anos.. والـتـالـي سـيـكـون أسـوأ 🌀"
 ];
 
-const IMAGE_PATH = path.join(__dirname, 'cache', 'anos_img.jpg');
+const IMAGE_PATH = path.join(__dirname, 'cache', 'pankai_1.jpg');
 const END_MSG = `الـزعـــيـــ🖤ــــم Anos انـتـهـى مـن إبـادتـك 🔥☠️`;
 
 module.exports.config = {
