@@ -27,7 +27,7 @@ module.exports = function ({ api, models, Users, Threads, Currencies }) {
  return api.sendMessage("Admin bot mới dùng bot trong đoạn chat riêng!!", threadID, messageID)
 }    
    if (!ADMINBOT.includes(senderID) && adminbot.adminOnly == true) {
-     if (!ADMINBOT.includes(senderID) && adminbot.adminOnly == true) return api.sendMessage('Admin bot mới sử dụng được!!', threadID, messageID)
+     if (!ADMINBOT.includes(senderID) && adminbot.adminOnly == true) return;
    }
     if (!NDH.includes(senderID) && !ADMINBOT.includes(senderID) && adminbot.ndhOnly == true) { 
          return api.sendMessage('NDH mới có thể sử dụng bot', threadID, messageID)
