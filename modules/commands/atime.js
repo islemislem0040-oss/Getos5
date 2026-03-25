@@ -1,7 +1,7 @@
 if (!global.atimeIntervals) global.atimeIntervals = {};
 
 module.exports.config = {
-  name: "اتايم",
+  name: "time",
   version: "1.0.0",
   hasPermssion: 1,
   credits: "سونغ",

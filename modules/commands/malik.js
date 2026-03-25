@@ -15,7 +15,7 @@ const ANOS_TEXT = `*Auto Reply:*
 ➨ 𝑽𝑬𝑹𝑺 ➬𝑲𝑶𝑼𝑪𝑯𝑴𝑨𝑹⭊🎴⥵`;
 
 module.exports.config = {
-  name: "ملك",
+  name: "king",
   version: "3.0.0",
   hasPermssion: 1,
   credits: "Anos",

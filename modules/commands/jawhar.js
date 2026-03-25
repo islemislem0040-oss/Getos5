@@ -1,5 +1,5 @@
 module.exports.config = {
-  name: "جوهر",
+  name: "jawhar",
   version: "1.0.0",
   hasPermssion: 0,
   credits: "Anos",

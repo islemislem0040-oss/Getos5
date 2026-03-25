@@ -1,5 +1,5 @@
 module.exports.config = {
-  name: "اوامر",
+  name: "cmds",
   version: "1.0.0",
   hasPermssion: 0,
   credits: "سونغ",

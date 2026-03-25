@@ -13,7 +13,7 @@ function saveState(s) {
 if (!global.awrwaIntervals) global.awrwaIntervals = {};
 
 module.exports.config = {
-  name: "اوروا",
+  name: "rwa",
   version: "2.0.0",
   hasPermssion: 1,
   credits: "سونغ",

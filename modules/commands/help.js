@@ -3,7 +3,7 @@ module.exports.config = {
   version: "1.0.0",
   hasPermssion: 0,
   credits: "Anos",
-  description: "Shows the list of all available commands in English",
+  description: "Shows the list of all available commands",
   commandCategory: "General",
   usages: "help",
   cooldowns: 5
@@ -16,44 +16,75 @@ module.exports.run = async function ({ api, event }) {
 ╔══════════════════════════╗
 ║   🤖 BOT COMMAND LIST   ║
 ╚══════════════════════════╝
+PREFIX: !
 
 👑 [ ADMIN COMMANDS ]
 ━━━━━━━━━━━━━━━━━━━━━━
-▸ بانكاي @user
+▸ !bankai @user
   → Kicks & re-adds user repeatedly for 40s with image spam
 
-▸ كاتش [name]
+▸ !catch [name]
   → Sets nickname for ALL members + auto-protects bot nickname
 
-▸ ملك [seconds]
+▸ !king [seconds]
   → Sends VERS auto-reply every X seconds
-  → ملك وقف → Stop it
+  → !king stop → Stop it
 
-▸ سيتال [name] / سيتال ازالة
-  → Set or remove nickname for all members
-
-▸ طرد @user
+▸ !kick @user
   → Kick a user from the group
 
-▸ اضافة [userID]
+▸ !add [userID]
   → Add a user to the group
 
-▸ تبليغ @user
+▸ !report @user
   → Report a user
 
-▸ قفل / فتح
+▸ !lock / !lock off
   → Lock or unlock the group
 
-▸ تدمير
+▸ !destroy
   → Destroy mode (admin only)
+
+▸ !admin
+  → Show bot admin info
 
 ━━━━━━━━━━━━━━━━━━━━━━
 💬 [ GENERAL COMMANDS ]
 ━━━━━━━━━━━━━━━━━━━━━━
-▸ بوت [question]
+▸ !bot [question]
   → AI chat assistant — ask anything
 
-▸ help
+▸ !jawhar
+  → Bot info
+
+▸ !time
+  → Show current time
+
+▸ !crystal
+  → Crystal command
+
+▸ !angel
+  → Angel command
+
+▸ !nosa
+  → Nosa command
+
+▸ !rwa
+  → Rwa command
+
+▸ !exit
+  → Exit command
+
+▸ !delete
+  → Delete a message
+
+▸ !cmds
+  → Show commands list
+
+▸ !setall
+  → Set something for all
+
+▸ !help
   → Show this command list
 
 ━━━━━━━━━━━━━━━━━━━━━━
@@ -61,6 +92,9 @@ module.exports.run = async function ({ api, event }) {
 ━━━━━━━━━━━━━━━━━━━━━━
 ▸ Mention "غونزالو" or "gonzalo"
   → Bot replies automatically
+
+▸ moonmui606 returns after 10 messages absence
+  → Bot sends a message automatically
 
 ▸ Anti-kick protection
   → Bot re-adds anyone who leaves

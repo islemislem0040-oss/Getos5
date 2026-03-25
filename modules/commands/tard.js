@@ -1,5 +1,5 @@
 module.exports.config = {
-  name: "طرد",
+  name: "kick",
   version: "1.0.0",
   hasPermssion: 1,
   credits: "سونغ",

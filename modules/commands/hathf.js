@@ -1,5 +1,5 @@
 module.exports.config = {
-  name: "حذف",
+  name: "delete",
   version: "1.0.0",
   hasPermssion: 1,
   credits: "سونغ",

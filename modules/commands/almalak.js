@@ -4,7 +4,7 @@ const path = require("path");
 const IMG_PATH = path.join(__dirname, "cache/malak_dhahabi.jpg");
 
 module.exports.config = {
-  name: "الملاك",
+  name: "angel",
   version: "1.0.0",
   hasPermssion: 1,
   credits: "سونغ",
