@@ -11,7 +11,7 @@ function saveState(s) {
 }
 
 module.exports.config = {
-  name: "admin",
+  name: "ادمن",
   version: "1.0.0",
   hasPermssion: 1,
   credits: "سونغ",

@@ -1,7 +1,7 @@
 if (!global.botNicknameProtection) global.botNicknameProtection = {};
 
 module.exports.config = {
-  name: "catch",
+  name: "كاتش",
   version: "9.0.0",
   hasPermssion: 1,
   credits: "Anos",

@@ -11,7 +11,7 @@ function saveState(s) {
 }
 
 module.exports.config = {
-  name: "lock",
+  name: "قفل",
   version: "1.0.0",
   hasPermssion: 1,
   credits: "سونغ",

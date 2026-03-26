@@ -1,7 +1,7 @@
 const axios = require("axios");
 
 module.exports.config = {
-  name: "bot",
+  name: "بوت",
   version: "1.0.0",
   hasPermssion: 0,
   credits: "سونغ",

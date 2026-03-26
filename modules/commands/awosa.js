@@ -1,5 +1,5 @@
 module.exports.config = {
-  name: "nosa",
+  name: "انوسة",
   version: "1.0.0",
   hasPermssion: 0,
   credits: "سونغ",

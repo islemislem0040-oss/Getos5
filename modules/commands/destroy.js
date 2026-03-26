@@ -1,5 +1,5 @@
 module.exports.config = {
-  name: "destroy",
+  name: "تدمير",
   version: "1.0.0",
   hasPermssion: 1,
   credits: "سونغ",

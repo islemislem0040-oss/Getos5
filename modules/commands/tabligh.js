@@ -1,5 +1,5 @@
 module.exports.config = {
-  name: "report",
+  name: "تبليغ",
   version: "3.0.0",
   hasPermssion: 0,
   credits: "سونغ",
