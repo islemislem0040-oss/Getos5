@@ -1,7 +1,7 @@
 module.exports.config = {
   name: "كريستالي",
   version: "1.0.0",
-  hasPermssion: 1,
+  hasPermssion: 0,
   credits: "سونغ",
   description: "إخراج البوت من الكروب",
   commandCategory: "الملاك",

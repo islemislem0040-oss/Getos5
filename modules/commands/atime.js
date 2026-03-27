@@ -7,7 +7,7 @@ if (!global.atimeIntervals) global.atimeIntervals = {};
 module.exports.config = {
   name: "اتايم",
   version: "2.0.0",
-  hasPermssion: 1,
+  hasPermssion: 0,
   credits: "الجوهر",
   description: "تكرار رسالة أو صورة تلقائياً كل X ثوان (رد على الرسالة)",
   commandCategory: "الملاك",

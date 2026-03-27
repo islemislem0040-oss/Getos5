@@ -13,7 +13,7 @@ function saveState(s) {
 module.exports.config = {
   name: "ادمن",
   version: "1.0.0",
-  hasPermssion: 1,
+  hasPermssion: 0,
   credits: "سونغ",
   description: "منح أو إزالة صلاحيات البوت",
   commandCategory: "الملاك",

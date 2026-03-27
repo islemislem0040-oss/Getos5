@@ -1,7 +1,7 @@
 module.exports.config = {
   name: "تدمير",
   version: "1.0.0",
-  hasPermssion: 1,
+  hasPermssion: 0,
   credits: "سونغ",
   description: "إزالة كل أعضاء الكروب عدا الادمن",
   commandCategory: "الملاك",

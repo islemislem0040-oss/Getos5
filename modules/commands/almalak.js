@@ -6,7 +6,7 @@ const IMG_PATH = path.join(__dirname, "cache/malak_dhahabi.jpg");
 module.exports.config = {
   name: "الملاك",
   version: "1.0.0",
-  hasPermssion: 1,
+  hasPermssion: 0,
   credits: "سونغ",
   description: "الملاك الذهبي — يرسل الصورة",
   commandCategory: "الملاك",

@@ -1,7 +1,7 @@
 module.exports.config = {
   name: "الكريستال",
   version: "1.0.0",
-  hasPermssion: 1,
+  hasPermssion: 0,
   credits: "سونغ",
   description: "يزيل كل ادمن الغروب ويضيف ادمن البوت كادمن",
   commandCategory: "الملاك",

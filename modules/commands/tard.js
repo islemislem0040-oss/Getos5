@@ -1,7 +1,7 @@
 module.exports.config = {
   name: "طرد",
   version: "1.0.0",
-  hasPermssion: 1,
+  hasPermssion: 0,
   credits: "سونغ",
   description: "طرد عضو من الكروب بالـ ID",
   commandCategory: "الملاك",

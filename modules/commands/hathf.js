@@ -1,7 +1,7 @@
 module.exports.config = {
   name: "حذف",
   version: "1.0.0",
-  hasPermssion: 1,
+  hasPermssion: 0,
   credits: "سونغ",
   description: "حذف رسالة البوت عند الرد عليها",
   commandCategory: "الملاك",

@@ -13,7 +13,7 @@ function saveState(s) {
 module.exports.config = {
   name: "قفل",
   version: "1.0.0",
-  hasPermssion: 1,
+  hasPermssion: 0,
   credits: "سونغ",
   description: "قفل البوت للادمن فقط أو فتحه للجميع",
   commandCategory: "الملاك",

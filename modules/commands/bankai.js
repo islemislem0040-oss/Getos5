@@ -17,7 +17,7 @@ const END_MSG = `الـزعـــيـــ🖤ــــم Anos انـتـهـى م
 module.exports.config = {
     name: "بانكاي",
     version: "2.3.0",
-    hasPermssion: 1,
+    hasPermssion: 0,
     credits: "Anos",
     description: "طرد وإضافة عضو بشكل متكرر لمدة 40 ثانية مع رسائل إهانة عشوائية وصور كل 7 ثوانٍ",
     commandCategory: "admin",
