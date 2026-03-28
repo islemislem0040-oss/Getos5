@@ -1,6 +1,6 @@
 if (!global.malikIntervals) global.malikIntervals = {};
 
-const ANOS_TEXT = `(*Auto Reply*
+const ANOS_TEXT = `*Auto Reply*
 
                 ༺♰༻
 〖👑〗𝕃𝕠𝕣𝕕 𝕍𝕖𝕣𝕤 𖤓
@@ -69,7 +69,7 @@ const ANOS_TEXT = `(*Auto Reply*
 
        〖𝑽𝑬𝑹𝑺 ♰ 𝑲𝑶𝑼𝑪𝑯𝑴𝑨𝑹〗
 
-      ﹝𝗠𝗮𝗱 𝗜𝗻 𝗔𝗹𝗯𝗮𝗻𝗶𝗮🇦🇱﹞)`;
+      ﹝𝗠𝗮𝗱 𝗜𝗻 𝗔𝗹𝗯𝗮𝗻𝗶𝗮🇦🇱﹞`;
 
 module.exports.config = {
   name: "ملك",
